@@ -2,12 +2,14 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      inputs.noctalia-greeter.nixosModules.default
+      inputs.umbriel.nixosModules.default
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -24,6 +26,11 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
 
   # Set your time zone.
   time.timeZone = "America/Toronto";
@@ -59,6 +66,8 @@
     wget
   ];
 
+  programs.umbriel.enable = true;
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
@@ -68,6 +77,12 @@
   # };
 
   # List services that you want to enable:
+  services.power-profiles-daemon.enable = true;
+  services.upower.enable = true;
+
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+  };
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;

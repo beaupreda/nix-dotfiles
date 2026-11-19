@@ -1,6 +1,11 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
+  imports = [
+    inputs.noctalia.homeModules.default
+    inputs.umbriel.homeModules.default
+  ];
+
   home.username = "beaupreda";
   home.homeDirectory = "/home/beaupreda";
 
@@ -17,7 +22,7 @@
   ];
 
   programs.firefox.enable = true;
-
+  programs.ghostty.enable = true;
   programs.git = {
     enable = true;
     settings = {
@@ -27,6 +32,30 @@
       pull.rebase = false;
       push.autoSetupRemote = true;
       core.editor = "nvim";
+    };
+  };
+  programs.noctalia = {
+    enable = true;
+    settings = {
+      theme = {
+        mode = "dark";
+      };
+    };
+  };
+  programs.umbriel = {
+    enable = true;
+    settings = {
+      general = {
+        autostart = ["noctalia"];
+      };
+      layout = {
+        mode = "dwindle";
+      };
+      keybinds = {
+        "Mod+Escape" = "session-quit";
+        "Mod+Q" = "window-close";
+        "Mod+T" = "spawn ghostty";
+      };
     };
   };
 }
