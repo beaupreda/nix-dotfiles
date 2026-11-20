@@ -67,6 +67,7 @@
     wget
   ];
 
+  programs.system-config-printer.enable = true;
   programs.thunar = {
     enable = true;
     plugins = with pkgs; [
@@ -87,6 +88,13 @@
   # };
 
   # List services that you want to enable:
+  services.printing.enable = true;
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+  services.ipp-usb.enable = true;
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
   services.gvfs.enable = true;
