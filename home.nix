@@ -21,7 +21,13 @@
     wl-clipboard
   ];
 
-  programs.firefox.enable = true;
+  programs.firefox = {
+    enable = true;
+    profiles.default = {
+      isDefault = true;
+    };
+  };
+  stylix.targets.firefox.profileNames = ["default"];
   programs.ghostty.enable = true;
   programs.git = {
     enable = true;
@@ -70,6 +76,7 @@
         "Mod+6" = "workspace-switch 6";
         "Mod+7" = "workspace-switch 7";
         "Mod+8" = "workspace-switch 8";
+        "Mod+9" = "workspace-switch 9";
         "Mod+Shift+1" = "window-move-to-workspace 1";
         "Mod+Shift+2" = "window-move-to-workspace 2";
         "Mod+Shift+3" = "window-move-to-workspace 3";
@@ -78,11 +85,9 @@
         "Mod+Shift+6" = "window-move-to-workspace 6";
         "Mod+Shift+7" = "window-move-to-workspace 7";
         "Mod+Shift+8" = "window-move-to-workspace 8";
+        "Mod+Shift+9" = "window-move-to-workspace 9";
       };
-      output."eDP-1".workspaces = 8;
-      window_rule = {
-        blur = true;
-      };
+      output."eDP-1".workspaces = 5;
     };
   };
 }
