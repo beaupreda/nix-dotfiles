@@ -51,6 +51,11 @@
   programs.umbriel = {
     enable = true;
     settings = {
+      colors.border = with config.lib.stylix.colors.withHashtag; {
+        focused = base0D;
+        unfocused = base00;
+        outer = base00;
+      };
       general = {
         autostart = ["noctalia"];
         mod_key = "Super";
