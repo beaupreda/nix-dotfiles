@@ -62,11 +62,21 @@
   environment.systemPackages = with pkgs; [
     curl
     git
+    file-roller
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
   ];
 
+  programs.thunar = {
+    enable = true;
+    plugins = with pkgs; [
+      thunar-archive-plugin
+      thunar-volman
+    ];
+  };
   programs.umbriel.enable = true;
+
+  security.polkit.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -79,6 +89,9 @@
   # List services that you want to enable:
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
+  services.tumbler.enable = true;
 
   services.displayManager.noctalia-greeter = {
     enable = true;

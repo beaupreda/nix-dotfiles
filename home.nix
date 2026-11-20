@@ -62,6 +62,7 @@
       keybinds = {
         "Mod+Escape" = "session-quit";
         "Mod+D" = "spawn noctalia msg panel-toggle launcher";
+        "Mod+E" = "spawn thunar";
         "Mod+H" = "window-focus-left";
         "Mod+J" = "window-focus-down";
         "Mod+K" = "window-focus-up";
@@ -88,6 +89,19 @@
         "Mod+Shift+9" = "window-move-to-workspace 9";
       };
       output."eDP-1".workspaces = 5;
+    };
+  };
+  services.udiskie = {
+    enable = true;
+    automount = false;
+    notify = true;
+    tray = "never";
+    settings = {
+      device_added = 8;
+      device_removed = 8;
+      device_mounted = 8;
+      device_unmounted = 8;
+      job_failed = -1;
     };
   };
 }
