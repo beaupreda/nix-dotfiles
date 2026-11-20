@@ -2,21 +2,27 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      inputs.noctalia-greeter.nixosModules.default
-      inputs.umbriel.nixosModules.default
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    inputs.noctalia-greeter.nixosModules.default
+    inputs.umbriel.nixosModules.default
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.initrd.luks.devices."luks-fe2e0ad7-2a62-4060-af91-21f51cd3fbc3".device = "/dev/disk/by-uuid/fe2e0ad7-2a62-4060-af91-21f51cd3fbc3";
+  boot.initrd.luks.devices."luks-fe2e0ad7-2a62-4060-af91-21f51cd3fbc3".device =
+    "/dev/disk/by-uuid/fe2e0ad7-2a62-4060-af91-21f51cd3fbc3";
   networking.hostName = "kurald-emurlahn"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -48,14 +54,19 @@
   users.users."beaupreda" = {
     isNormalUser = true;
     description = "David-Alexandre Beaupre";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
   };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).

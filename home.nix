@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   imports = [
@@ -27,8 +32,14 @@
       isDefault = true;
     };
   };
-  stylix.targets.firefox.profileNames = ["default"];
-  programs.ghostty.enable = true;
+  stylix.targets.firefox.profileNames = [ "default" ];
+  programs.ghostty = {
+    enable = true;
+    settings = {
+      font-size = 16;
+      background-opacity = 0.95;
+    };
+  };
   programs.git = {
     enable = true;
     settings = {
@@ -40,6 +51,27 @@
       core.editor = "nvim";
     };
   };
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    sideloadInitLua = true;
+    extraPackages = [
+      pkgs.clang-tools
+      pkgs.curl
+      pkgs.gcc
+      pkgs.gnutar
+      pkgs.lua-language-server
+      pkgs.nil
+      pkgs.nixfmt
+      pkgs.ruff
+      pkgs.stylua
+      pkgs.tree-sitter
+      pkgs.ty
+    ];
+  };
+  xdg.configFile."nvim".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-dotfiles/nvim";
+
   programs.noctalia = {
     enable = true;
     settings = {
@@ -64,7 +96,7 @@
           "workspaces"
           "group:g1"
         ];
-        thickness = 40;
+        thickness = 48;
 
         capsule_group = [
           {
@@ -227,7 +259,7 @@
         outer = base00;
       };
       general = {
-        autostart = ["noctalia"];
+        autostart = [ "noctalia" ];
         mod_key = "Super";
         xwayland = true;
       };

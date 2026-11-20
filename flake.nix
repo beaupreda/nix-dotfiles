@@ -25,22 +25,31 @@
     };
   };
 
-  outputs = inputs@{self, nixpkgs, home-manager, stylix, ... }: {
-    nixosConfigurations = {
-      kurald-emurlahn = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        system = "x86_64-linux";
-        modules = [
-          ./configuration.nix
-          stylix.nixosModules.default
-          home-manager.nixosModules.home-manager {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit inputs; };
-            home-manager.users.beaupreda = ./home.nix;
-          }
-        ];
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      home-manager,
+      stylix,
+      ...
+    }:
+    {
+      nixosConfigurations = {
+        kurald-emurlahn = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          system = "x86_64-linux";
+          modules = [
+            ./configuration.nix
+            stylix.nixosModules.default
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.users.beaupreda = ./home.nix;
+            }
+          ];
+        };
       };
     };
-  };
 }
