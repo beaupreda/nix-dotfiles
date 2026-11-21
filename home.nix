@@ -31,6 +31,7 @@
 
   programs.bat.enable = true;
   programs.eza.enable = true;
+  programs.fastfetch.enable = true;
   programs.firefox = {
     enable = true;
     profiles.default = {
@@ -257,6 +258,7 @@
       };
     };
   };
+  programs.starship.enable = true;
   programs.tmux.enable = true;
   programs.umbriel = {
     enable = true;
