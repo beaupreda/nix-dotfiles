@@ -279,6 +279,8 @@
         "Mod+J" = "window-focus-down";
         "Mod+K" = "window-focus-up";
         "Mod+L" = "window-focus-right";
+        "Mod+P" = "spawn noctalia msg screenshot-fullscreen";
+        "Mod+Shift+P" = "spawn noctalia msg screenshot-region";
         "Mod+Q" = "window-close";
         "Mod+S" = "spawn noctalia msg panel-toggle control-center";
         "Mod+T" = "spawn ghostty";
