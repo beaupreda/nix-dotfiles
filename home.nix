@@ -26,6 +26,8 @@
     wl-clipboard
   ];
 
+  programs.bat.enable = true;
+  programs.eza.enable = true;
   programs.firefox = {
     enable = true;
     profiles.default = {
@@ -33,6 +35,8 @@
     };
   };
   stylix.targets.firefox.profileNames = [ "default" ];
+  programs.fish.enable = true;
+  programs.fzf.enable = true;
   programs.ghostty = {
     enable = true;
     settings = {
@@ -111,7 +115,7 @@
               "audio_visualizer"
             ];
             opacity = 1.0;
-            padding = 6.0;
+            padding = 10.0;
           }
         ];
       };
@@ -250,6 +254,7 @@
       };
     };
   };
+  programs.tmux.enable = true;
   programs.umbriel = {
     enable = true;
     settings = {
@@ -275,6 +280,7 @@
         "Mod+K" = "window-focus-up";
         "Mod+L" = "window-focus-right";
         "Mod+Q" = "window-close";
+        "Mod+S" = "spawn noctalia msg panel-toggle control-center";
         "Mod+T" = "spawn ghostty";
         "Mod+1" = "workspace-switch 1";
         "Mod+2" = "workspace-switch 2";
@@ -298,6 +304,9 @@
       output."eDP-1".workspaces = 5;
     };
   };
+  programs.yazi.enable = true;
+  programs.zathura.enable = true;
+  programs.zoxide.enable = true;
   services.udiskie = {
     enable = true;
     automount = false;
