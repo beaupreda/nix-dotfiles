@@ -21,6 +21,9 @@
 
   home.packages = with pkgs; [
     bitwarden-desktop
+    cockatrice
+    discord
+    steam
     fd
     ripgrep
     wl-clipboard
@@ -275,6 +278,8 @@
         "Mod+Escape" = "session-quit";
         "Mod+D" = "spawn noctalia msg panel-toggle launcher";
         "Mod+E" = "spawn thunar";
+        "Mod+Shift+E" = "spawn ghostty -e yazi";
+        "Mod+F" = "spawn firefox";
         "Mod+H" = "window-focus-left";
         "Mod+J" = "window-focus-down";
         "Mod+K" = "window-focus-up";
