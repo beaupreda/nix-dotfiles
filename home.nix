@@ -105,6 +105,9 @@
           "group:g1"
         ];
         thickness = 48;
+        opacity = 1.0;
+        capsule_padding = 10.0;
+        scale = 1.05;
 
         capsule_group = [
           {
@@ -118,8 +121,6 @@
               "media"
               "audio_visualizer"
             ];
-            opacity = 1.0;
-            padding = 10.0;
           }
         ];
       };
@@ -192,20 +193,13 @@
       };
 
       widget = {
-        active_window = {
-          display = "text_only";
-          max_length = 128;
-          min_length = 4;
-          title_scroll = "on_hover";
-        };
-
         audio_visualizer = {
           color_1 = "on_surface";
           color_2 = "primary_container";
         };
 
         clock = {
-          scale = 0.95;
+          scale = 1.05;
         };
 
         keyboard_layout = {
@@ -225,10 +219,11 @@
         media = {
           artist_first = true;
           hide_album_art = true;
-          hide_artist = true;
+          hide_artist = false;
           hide_when_no_media = true;
-          max_length = 40;
-          min_length = 0;
+          title_scroll = "on_hover";
+          max_length = 192;
+          min_length = 8;
         };
 
         network = {
