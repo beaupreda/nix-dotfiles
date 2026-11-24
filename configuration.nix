@@ -37,6 +37,7 @@
     enable = true;
     powerOnBoot = true;
   };
+  hardware.sane.enable = true;
 
   # Set your time zone.
   time.timeZone = "America/Toronto";
@@ -55,7 +56,10 @@
     isNormalUser = true;
     description = "David-Alexandre Beaupre";
     extraGroups = [
+      "lp"
       "networkmanager"
+      "scanner"
+      "video"
       "wheel"
     ];
   };
@@ -72,8 +76,12 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     curl
-    git
     file-roller
+    git
+    gnome-calculator
+    papers
+    simple-scan
+    snapshot
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
   ];

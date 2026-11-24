@@ -309,7 +309,6 @@
     };
   };
   programs.yazi.enable = true;
-  programs.zathura.enable = true;
   programs.zoxide.enable = true;
   services.udiskie = {
     enable = true;
