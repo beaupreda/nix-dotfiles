@@ -281,11 +281,14 @@
         "Mod+J" = "window-focus-down";
         "Mod+K" = "window-focus-up";
         "Mod+L" = "window-focus-right";
+        "Mod+O" = "overview-toggle";
         "Mod+P" = "spawn noctalia msg screenshot-fullscreen";
         "Mod+Shift+P" = "spawn noctalia msg screenshot-region";
         "Mod+Q" = "window-close";
         "Mod+S" = "spawn noctalia msg panel-toggle control-center";
         "Mod+T" = "spawn ghostty";
+        "Mod+Z" = "output-toggle eDP-1";
+        "Mod+X" = "output-toggle HDMI-A-1";
         "Mod+1" = "workspace-switch 1";
         "Mod+2" = "workspace-switch 2";
         "Mod+3" = "workspace-switch 3";
@@ -305,6 +308,18 @@
         "Mod+Shift+8" = "window-move-to-workspace 8";
         "Mod+Shift+9" = "window-move-to-workspace 9";
       };
+      output."HDMI-A-1".mode = "2560x1440@144";
+      output."HDMI-A-1".position = [
+        0
+        0
+      ];
+      output."HDMI-A-1".workspaces = 5;
+      output."HDMI-A-1".hdr = "auto";
+      output."eDP-1".mode = "1920x1080@60";
+      output."eDP-1".position = [
+        2560
+        0
+      ];
       output."eDP-1".workspaces = 5;
     };
   };
