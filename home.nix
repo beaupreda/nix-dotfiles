@@ -308,6 +308,10 @@
         "Mod+Shift+8" = "window-move-to-workspace 8";
         "Mod+Shift+9" = "window-move-to-workspace 9";
       };
+      input.keyboard = {
+        layout = "us,ca";
+        options = "grp:alt_shift_toggle";
+      };
       output."HDMI-A-1".mode = "2560x1440@144";
       output."HDMI-A-1".position = [
         0

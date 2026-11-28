@@ -47,7 +47,7 @@
 
   # Configure keymap in X11
   services.xserver.xkb = {
-    layout = "us";
+    layout = "us,ca";
     variant = "";
   };
 
@@ -56,6 +56,7 @@
     isNormalUser = true;
     description = "David-Alexandre Beaupre";
     extraGroups = [
+      "camera"
       "lp"
       "networkmanager"
       "scanner"
@@ -79,6 +80,9 @@
     file-roller
     git
     gnome-calculator
+    gphoto2
+    gphoto2fs
+    libgphoto2
     papers
     simple-scan
     snapshot
@@ -86,6 +90,7 @@
     wget
   ];
 
+  programs.gphoto2.enable = true;
   programs.system-config-printer.enable = true;
   programs.thunar = {
     enable = true;
