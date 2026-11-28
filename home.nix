@@ -263,6 +263,9 @@
         unfocused = base00;
         outer = base00;
       };
+      environment = {
+        "GTK_IM_MODULE" = "simple";
+      };
       general = {
         autostart = [ "noctalia" ];
         mod_key = "Super";
