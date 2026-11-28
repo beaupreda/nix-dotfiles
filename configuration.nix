@@ -83,6 +83,7 @@
     gphoto2
     gphoto2fs
     libgphoto2
+    loupe
     papers
     simple-scan
     snapshot
