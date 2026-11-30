@@ -231,6 +231,10 @@
           show_label = false;
         };
 
+        battery = {
+          show_label = false;
+        };
+
         tray = {
           color = "on_surface";
           icon_color = "on_surface";
