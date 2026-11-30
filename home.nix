@@ -23,6 +23,7 @@
     bitwarden-desktop
     cockatrice
     discord
+    euphonica
     steam
     fd
     ripgrep
@@ -332,6 +333,28 @@
   };
   programs.yazi.enable = true;
   programs.zoxide.enable = true;
+  services.mpd = {
+    enable = true;
+    musicDirectory = "${config.home.homeDirectory}/Music";
+    network = {
+      listenAddress = "127.0.0.1";
+      port = 6600;
+    };
+    extraConfig = ''
+      audio_output {
+        type "pipewire"
+        name "Pipewire Output"
+      }
+      audio_output {
+        type "fifo"
+        name "Visualizer"
+        path "~/.local/share/mpd/mpd.fifo"
+        format "44100:16:2"
+      }
+      sticker_file "${config.xdg.dataHome}/mpd/sticker.sql"
+      auto_update "yes"
+    '';
+  };
   services.udiskie = {
     enable = true;
     automount = false;
