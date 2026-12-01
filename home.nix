@@ -41,7 +41,16 @@
       style = "numbers,changes,header";
     };
   };
-  programs.eza.enable = true;
+  programs.eza = {
+    enable = true;
+    enableFishIntegration = true;
+    icons = "auto";
+    git = true;
+    extraOptions = [
+      "--group-directories-first"
+      "--header"
+    ];
+  };
   programs.fastfetch.enable = true;
   programs.firefox = {
     enable = true;
