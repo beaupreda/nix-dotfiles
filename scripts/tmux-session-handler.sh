@@ -3,7 +3,6 @@ set -euo pipefail
 
 DIRECTORIES=(
     "$HOME"
-    "$HOME/development"
 )
 
 # One argument was provided, select it as a directory.
