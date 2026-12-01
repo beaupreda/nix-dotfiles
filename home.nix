@@ -4,13 +4,14 @@
   inputs,
   ...
 }:
-
+let
+  tmux-session-handler = "${config.home.homeDirectory}/.local/bin/tmux-session-handler";
+in
 {
   imports = [
     inputs.noctalia.homeModules.default
     inputs.umbriel.homeModules.default
   ];
-
   home.username = "beaupreda";
   home.homeDirectory = "/home/beaupreda";
 
@@ -35,10 +36,33 @@
     MANROFFOPT = "-c";
   };
 
+  home.file.".local/bin/tmux-session-handler".source = ./scripts/tmux-session-handler.sh;
+
   programs.bat = {
     enable = true;
     config = {
       style = "numbers,changes,header";
+    };
+  };
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+  editorconfig.enable = true;
+  editorconfig.settings = {
+    "*" = {
+      charset = "utf-8";
+      end_of_line = "lf";
+      indent_style = "space";
+      indent_size = 2;
+      trim_trailing_whitespace = true;
+      insert_final_newline = true;
+    };
+    "*.py" = {
+      indent_size = 4;
+    };
+    "*.md" = {
+      trim_trailing_whitespace = false;
     };
   };
   programs.eza = {
@@ -59,8 +83,24 @@
     };
   };
   stylix.targets.firefox.profileNames = [ "default" ];
-  programs.fish.enable = true;
-  programs.fzf.enable = true;
+  programs.fish = {
+    enable = true;
+    interactiveShellInit = ''
+      if type -q tmux; and not set -q TMUX
+        tmux attach-session -t default; or tmux new-session -s default
+      end
+    '';
+  };
+  programs.fzf = {
+    enable = true;
+    enableFishIntegration = true;
+    fileWidget.options = [
+      "--preview 'bat --color=always --style=numbers --line-range=:300 {}'"
+    ];
+    changeDirWidget.options = [
+      "--preview 'eza --tree --level=2 --color=always {}'"
+    ];
+  };
   programs.ghostty = {
     enable = true;
     settings = {
@@ -78,6 +118,11 @@
       push.autoSetupRemote = true;
       core.editor = "nvim";
     };
+  };
+  programs.keychain = {
+    enable = true;
+    keys = [ "id_ed25519" ];
+    enableFishIntegration = true;
   };
   programs.neovim = {
     enable = true;
@@ -277,8 +322,70 @@
       };
     };
   };
-  programs.starship.enable = true;
-  programs.tmux.enable = true;
+  programs.starship = {
+    enable = true;
+    enableFishIntegration = true;
+    settings = {
+      format = "$directory$git_branch$git_status$nix_shell$env_var$fill$time$line_break$character";
+      fill.symbol = " ";
+      nix_shell.format = "[\\(nix\\)]($style) ";
+      env_var.VIRTUAL_ENV = {
+        format = "[\\(venv\\)]($style) ";
+        style = "bold yellow";
+      };
+      directory = {
+        truncation_length = 1;
+        truncate_to_repo = false;
+      };
+      git_branch.format = "[$symbol$branch]($style) ";
+      git_status.format = "([\\[$all_status$ahead_behind\\]]($style) )";
+      time = {
+        disabled = false;
+        format = "[$time]($style)";
+        time_format = "%H:%M";
+        style = "dimmed white";
+      };
+      add_newline = true;
+      package = {
+        disabled = true;
+      };
+    };
+  };
+  programs.tmux = {
+    enable = true;
+    escapeTime = 0;
+    baseIndex = 1;
+    shell = "${pkgs.fish}/bin/fish";
+    terminal = "tmux-256color";
+    focusEvents = true;
+    prefix = "C-a";
+    keyMode = "vi";
+    sensibleOnTop = false;
+    extraConfig = ''
+      set -g renumber-windows on
+      set -as terminal-features ",*:RGB"
+
+      bind r source-file ~/.config/tmux/tmux.conf
+      bind-key -T copy-mode-vi v send-keys -X begin-selection
+      bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'wl-copy'
+
+      set -g status-position top
+      set -g status-justify absolute-centre
+      set -g status-style "fg=color7 bg=default"
+      set -g status-left " [#S] "
+      set -g status-left-style "fg=color5"
+      set -g status-left-length 96
+      set -g status-right ""
+      set -g status-right-length 0
+      setw -g window-status-current-style "fg=color6 bg=default bold"
+      setw -g window-status-current-format "#I:[#W] "
+      setw -g window-status-style "fg=color3"
+
+      bind-key f run-shell "tmux new-window ${tmux-session-handler}"
+      bind-key h run-shell "tmux switch-client -t default"
+      bind-key ^ last-window
+    '';
+  };
   programs.umbriel = {
     enable = true;
     settings = {
@@ -352,7 +459,10 @@
       output."eDP-1".workspaces = 5;
     };
   };
-  programs.zoxide.enable = true;
+  programs.zoxide = {
+    enable = true;
+    enableFishIntegration = true;
+  };
   services.mpd = {
     enable = true;
     musicDirectory = "${config.home.homeDirectory}/Music";
