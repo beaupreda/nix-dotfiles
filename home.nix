@@ -416,12 +416,13 @@ in
         "Mod+J" = "window-focus-down";
         "Mod+K" = "window-focus-up";
         "Mod+L" = "window-focus-right";
+        "Mod+M" = "output-toggle eDP-1";
         "Mod+O" = "overview-toggle";
         "Mod+P" = "spawn noctalia msg screenshot-fullscreen";
         "Mod+Q" = "window-close";
         "Mod+S" = "spawn noctalia msg panel-toggle control-center";
         "Mod+T" = "spawn ghostty";
-        "Mod+Z" = "output-toggle eDP-1";
+        "Mod+Z" = "spawn noctalia msg panel-toggle session";
         "Mod+Shift+P" = "spawn noctalia msg screenshot-region";
         "Mod+1" = "workspace-switch 1";
         "Mod+2" = "workspace-switch 2";
