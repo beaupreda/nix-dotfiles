@@ -25,6 +25,7 @@ in
     cockatrice
     discord
     euphonica
+    lazygit
     steam
     fd
     ripgrep
