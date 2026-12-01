@@ -283,7 +283,6 @@
         "Mod+Escape" = "session-quit";
         "Mod+D" = "spawn noctalia msg panel-toggle launcher";
         "Mod+E" = "spawn thunar";
-        "Mod+Shift+E" = "spawn ghostty -e yazi";
         "Mod+F" = "spawn firefox";
         "Mod+H" = "window-focus-left";
         "Mod+J" = "window-focus-down";
@@ -291,12 +290,11 @@
         "Mod+L" = "window-focus-right";
         "Mod+O" = "overview-toggle";
         "Mod+P" = "spawn noctalia msg screenshot-fullscreen";
-        "Mod+Shift+P" = "spawn noctalia msg screenshot-region";
         "Mod+Q" = "window-close";
         "Mod+S" = "spawn noctalia msg panel-toggle control-center";
         "Mod+T" = "spawn ghostty";
         "Mod+Z" = "output-toggle eDP-1";
-        "Mod+X" = "output-toggle HDMI-A-1";
+        "Mod+Shift+P" = "spawn noctalia msg screenshot-region";
         "Mod+1" = "workspace-switch 1";
         "Mod+2" = "workspace-switch 2";
         "Mod+3" = "workspace-switch 3";
@@ -335,7 +333,6 @@
       output."eDP-1".workspaces = 5;
     };
   };
-  programs.yazi.enable = true;
   programs.zoxide.enable = true;
   services.mpd = {
     enable = true;
