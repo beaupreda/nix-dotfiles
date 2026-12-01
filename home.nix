@@ -238,6 +238,7 @@ in
       };
 
       shell = {
+        avatar_path = "${config.home.homeDirectory}/nix-dotfiles/images/me.jpg";
         launcher = {
           categories = false;
           layout = "simple";
