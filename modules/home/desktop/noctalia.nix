@@ -1,4 +1,12 @@
-{ inputs, ... }:
+{
+  inputs,
+  lib,
+  osConfig ? { },
+  ...
+}:
+let
+  hasBattery = (osConfig.host or { }).hasBattery or false;
+in
 {
   imports = [
     inputs.noctalia.homeModules.default
@@ -15,7 +23,9 @@
           "network"
           "bluetooth"
           "volume"
-          "battery"
+        ]
+        ++ lib.optionals hasBattery [ "battery" ]
+        ++ [
           "session"
         ];
         margin_edge = 8;
@@ -111,7 +121,7 @@
           show_label = false;
         };
 
-        battery = {
+        battery = lib.mkIf hasBattery {
           show_label = false;
         };
 

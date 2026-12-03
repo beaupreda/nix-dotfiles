@@ -29,4 +29,5 @@
     pulse.enable = true;
   };
   services.ipp-usb.enable = true;
+  services.fstrim.enable = true;
 }

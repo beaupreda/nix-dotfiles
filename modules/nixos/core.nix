@@ -11,6 +11,7 @@
     layout = "us,ca";
     variant = "";
   };
+  console.useXkbConfig = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;

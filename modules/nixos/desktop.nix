@@ -30,10 +30,13 @@
   ];
 
   services.power-profiles-daemon.enable = true;
-  services.upower.enable = true;
+  services.upower.enable = config.host.hasBattery;
   services.gvfs.enable = true;
   services.udisks2.enable = true;
   services.tumbler.enable = true;
+
+  programs.dconf.enable = true;
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   services.displayManager.noctalia-greeter = {
     enable = true;
