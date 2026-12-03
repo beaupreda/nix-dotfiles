@@ -1,9 +1,19 @@
-{ config, pkgs, ... }:
+{ lib, pkgs, ... }:
 let
-  tmux-session-handler = "${config.home.homeDirectory}/.local/bin/tmux-session-handler";
+  tmux-session-handler = pkgs.writeShellApplication {
+    name = "tmux-session-handler";
+    runtimeInputs = with pkgs; [
+      coreutils
+      fd
+      fzf
+      gnused
+      tmux
+    ];
+    text = builtins.readFile ../../../scripts/tmux-session-handler.sh;
+  };
 in
 {
-  home.file.".local/bin/tmux-session-handler".source = ../../../scripts/tmux-session-handler.sh;
+  home.packages = [ tmux-session-handler ];
 
   programs.tmux = {
     enable = true;
@@ -35,7 +45,7 @@ in
       setw -g window-status-current-format "#I:#W "
       setw -g window-status-style "fg=color3"
 
-      bind-key f run-shell "tmux new-window ${tmux-session-handler}"
+      bind-key f run-shell "tmux new-window ${lib.getExe tmux-session-handler}"
       bind-key h run-shell "tmux switch-client -t default"
       bind-key ^ last-window
     '';

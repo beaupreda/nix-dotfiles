@@ -4,6 +4,10 @@
     enable = true;
     powerOnBoot = true;
   };
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
   hardware.sane.enable = true;
 
   programs.gphoto2.enable = true;

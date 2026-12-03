@@ -15,7 +15,7 @@
       audio_output {
         type "fifo"
         name "Visualizer"
-        path "~/.local/share/mpd/mpd.fifo"
+        path "${config.xdg.dataHome}/mpd/mpd.fifo"
         format "44100:16:2"
       }
       sticker_file "${config.xdg.dataHome}/mpd/sticker.sql"

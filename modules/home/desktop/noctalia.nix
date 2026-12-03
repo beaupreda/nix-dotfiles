@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ inputs, ... }:
 {
   imports = [
     inputs.noctalia.homeModules.default
@@ -52,7 +52,7 @@
       };
 
       shell = {
-        avatar_path = "${config.home.homeDirectory}/nix-dotfiles/resources/images/me.jpg";
+        avatar_path = "${../../../resources/images/me.jpg}";
         launcher = {
           categories = false;
           layout = "simple";
@@ -69,8 +69,8 @@
       };
 
       wallpaper = {
-        directory = "${config.home.homeDirectory}/nix-dotfiles/resources/wallpapers";
-        last.path = "${config.home.homeDirectory}/nix-dotfiles/resources/wallpapers/awakening.png";
+        directory = "${../../../resources/wallpapers}";
+        last.path = "${../../../resources/wallpapers/awakening.png}";
       };
 
       widget = {
@@ -90,7 +90,7 @@
         launcher = {
           capsule_padding = 0;
           capsule_radius = "auto";
-          custom_image = "${config.home.homeDirectory}/nix-dotfiles/resources/images/nixos.svg";
+          custom_image = "${../../../resources/images/nixos.svg}";
           custom_image_colorize = true;
           font_scale = 1.4;
           glyph = "noctalia";

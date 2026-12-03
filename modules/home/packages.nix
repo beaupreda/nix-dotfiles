@@ -7,7 +7,6 @@
     discord
     euphonica
     lazygit
-    steam
     fd
     ripgrep
     wl-clipboard

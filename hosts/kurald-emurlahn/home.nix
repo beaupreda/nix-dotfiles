@@ -1,4 +1,4 @@
-{ config, ... }:
+{ ... }:
 {
   programs.umbriel.settings = {
     keybinds = {
@@ -62,6 +62,6 @@
       };
     };
 
-    wallpaper.monitors.eDP-1.path = "${config.home.homeDirectory}/nix-dotfiles/resources/wallpapers/awakening.png";
+    wallpaper.monitors.eDP-1.path = "${../../resources/wallpapers/awakening.png}";
   };
 }
