@@ -33,23 +33,35 @@
       stylix,
       ...
     }:
-    {
-      nixosConfigurations = {
-        kurald-emurlahn = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; };
+    let
+      mkHost =
+        hostName:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs hostName; };
           system = "x86_64-linux";
           modules = [
-            ./hosts/kurald-emurlahn
+            ./hosts/${hostName}
             stylix.nixosModules.default
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.extraSpecialArgs = { inherit inputs; };
-              home-manager.users.beaupreda = ./modules/home;
+              home-manager.extraSpecialArgs = { inherit inputs hostName; };
+              home-manager.users.beaupreda = {
+                imports = [
+                  ./modules/home
+                  ./hosts/${hostName}/home.nix
+                ];
+              };
             }
           ];
         };
+    in
+    {
+      nixosConfigurations = {
+        kurald-emurlahn = mkHost "kurald-emurlahn";
+        kurald-galain = mkHost "kurald-galain";
+        kurald-thyrllan = mkHost "kurald-thyrllan";
       };
     };
 }

@@ -32,7 +32,6 @@
         "Mod+J" = "window-focus-down";
         "Mod+K" = "window-focus-up";
         "Mod+L" = "window-focus-right";
-        "Mod+M" = "output-toggle eDP-1";
         "Mod+O" = "overview-toggle";
         "Mod+P" = "spawn noctalia msg screenshot-fullscreen";
         "Mod+Q" = "window-close";
@@ -63,19 +62,6 @@
         layout = "us,ca";
         options = "grp:alt_shift_toggle";
       };
-      output."HDMI-A-1".mode = "2560x1440@144";
-      output."HDMI-A-1".position = [
-        0
-        0
-      ];
-      output."HDMI-A-1".workspaces = 5;
-      output."HDMI-A-1".hdr = "auto";
-      output."eDP-1".mode = "1920x1080@60";
-      output."eDP-1".position = [
-        2560
-        0
-      ];
-      output."eDP-1".workspaces = 5;
     };
   };
 }
