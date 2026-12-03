@@ -39,14 +39,14 @@
           specialArgs = { inherit inputs; };
           system = "x86_64-linux";
           modules = [
-            ./configuration.nix
+            ./hosts/kurald-emurlahn
             stylix.nixosModules.default
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.extraSpecialArgs = { inherit inputs; };
-              home-manager.users.beaupreda = ./home.nix;
+              home-manager.users.beaupreda = ./modules/home;
             }
           ];
         };
