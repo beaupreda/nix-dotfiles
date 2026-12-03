@@ -20,6 +20,15 @@
   };
   programs.umbriel.enable = true;
 
+  environment.systemPackages = with pkgs; [
+    file-roller
+    gnome-calculator
+    loupe
+    papers
+    simple-scan
+    snapshot
+  ];
+
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
   services.gvfs.enable = true;

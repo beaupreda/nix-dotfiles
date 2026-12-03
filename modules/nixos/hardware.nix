@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   hardware.bluetooth = {
     enable = true;
@@ -12,6 +12,8 @@
 
   programs.gphoto2.enable = true;
   programs.system-config-printer.enable = true;
+
+  environment.systemPackages = [ pkgs.gphoto2fs ];
 
   # List services that you want to enable:
   services.printing.enable = true;

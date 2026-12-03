@@ -33,16 +33,7 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     curl
-    file-roller
     git
-    gnome-calculator
-    gphoto2
-    gphoto2fs
-    libgphoto2
-    loupe
-    papers
-    simple-scan
-    snapshot
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
   ];
