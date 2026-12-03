@@ -165,6 +165,7 @@ in
       bar.default = {
         capsule = true;
         end = [
+          "tray"
           "notifications"
           "network"
           "bluetooth"
@@ -314,6 +315,7 @@ in
         tray = {
           color = "on_surface";
           icon_color = "on_surface";
+          colorize_icons = true;
         };
 
         volume = {
