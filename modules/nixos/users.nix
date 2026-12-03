@@ -1,6 +1,6 @@
 { ... }:
 let
-  avatar = ../../images/me.jpg;
+  avatar = ../../resources/images/me.jpg;
 in
 {
   # Define a user account. Don't forget to set a password with ‘passwd’.

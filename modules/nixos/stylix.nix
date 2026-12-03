@@ -28,5 +28,5 @@
     dark = "Papirus-Dark";
     light = "Papirus-Light";
   };
-  stylix.image = ../../wallpapers/awakening.png;
+  stylix.image = ../../resources/wallpapers/awakening.png;
 }

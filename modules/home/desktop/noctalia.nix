@@ -94,7 +94,7 @@
       };
 
       shell = {
-        avatar_path = "${config.home.homeDirectory}/nix-dotfiles/images/me.jpg";
+        avatar_path = "${config.home.homeDirectory}/nix-dotfiles/resources/images/me.jpg";
         launcher = {
           categories = false;
           layout = "simple";
@@ -111,9 +111,9 @@
       };
 
       wallpaper = {
-        directory = "${config.home.homeDirectory}/nix-dotfiles/wallpapers";
-        last.path = "${config.home.homeDirectory}/nix-dotfiles/wallpapers/awakening.png";
-        monitors.eDP-1.path = "${config.home.homeDirectory}/nix-dotfiles/wallpapers/awakening.png";
+        directory = "${config.home.homeDirectory}/nix-dotfiles/resources/wallpapers";
+        last.path = "${config.home.homeDirectory}/nix-dotfiles/resources/wallpapers/awakening.png";
+        monitors.eDP-1.path = "${config.home.homeDirectory}/nix-dotfiles/resources/wallpapers/awakening.png";
       };
 
       widget = {
@@ -133,7 +133,7 @@
         launcher = {
           capsule_padding = 0;
           capsule_radius = "auto";
-          custom_image = "${config.home.homeDirectory}/nix-dotfiles/images/nixos.svg";
+          custom_image = "${config.home.homeDirectory}/nix-dotfiles/resources/images/nixos.svg";
           custom_image_colorize = true;
           font_scale = 1.4;
           glyph = "noctalia";
