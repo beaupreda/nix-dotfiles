@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 let
   font = {
     package = pkgs.nerd-fonts.jetbrains-mono;
@@ -6,6 +6,10 @@ let
   };
 in
 {
+  imports = [
+    inputs.stylix.nixosModules.default
+  ];
+
   stylix.enable = true;
   stylix.polarity = "dark";
   stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/kanagawa-dragon.yaml";

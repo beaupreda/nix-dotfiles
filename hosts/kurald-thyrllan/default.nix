@@ -2,7 +2,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/nixos
   ];
 
   # Add host-specific LUKS devices here if using disk encryption:

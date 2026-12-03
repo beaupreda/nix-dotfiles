@@ -26,18 +26,13 @@
   };
 
   outputs =
-    inputs@{
-      nixpkgs,
-      home-manager,
-      stylix,
-      ...
-    }:
+    inputs@{ nixpkgs, ... }:
     let
       username = "beaupreda";
 
-      hosts = builtins.attrNames (
-        nixpkgs.lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts)
-      );
+      hosts = [
+        "kurald-emurlahn"
+      ];
 
       mkHost =
         hostName:
@@ -45,20 +40,12 @@
           specialArgs = { inherit inputs username; };
           modules = [
             ./hosts/${hostName}
-            stylix.nixosModules.default
-            home-manager.nixosModules.home-manager
+            ./modules/nixos
             {
               networking.hostName = hostName;
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.backupFileExtension = "backup";
-              home-manager.extraSpecialArgs = { inherit inputs; };
-              home-manager.users.${username} = {
-                imports = [
-                  ./modules/home
-                  ./hosts/${hostName}/home.nix
-                ];
-              };
+              home-manager.users.${username}.imports = [
+                ./hosts/${hostName}/home.nix
+              ];
             }
           ];
         };
