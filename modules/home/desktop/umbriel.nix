@@ -1,4 +1,9 @@
-{ config, inputs, ... }:
+{
+  config,
+  inputs,
+  osConfig,
+  ...
+}:
 {
   imports = [
     inputs.umbriel.homeModules.default
@@ -59,8 +64,7 @@
         "Mod+Shift+9" = "window-move-to-workspace 9";
       };
       input.keyboard = {
-        layout = "us,ca";
-        options = "grp:alt_shift_toggle";
+        inherit (osConfig.services.xserver.xkb) layout options;
       };
     };
   };

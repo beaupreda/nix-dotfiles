@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ./tmux.nix
@@ -15,7 +20,7 @@
       if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]]
       then
         shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=""
-        exec ${pkgs.fish}/bin/fish $LOGIN_OPTION
+        exec ${lib.getExe config.programs.fish.package} $LOGIN_OPTION
       fi
     '';
   };
@@ -38,6 +43,8 @@
   };
 
   programs.fastfetch.enable = true;
+
+  programs.fd.enable = true;
 
   programs.fish = {
     enable = true;
@@ -62,6 +69,8 @@
     enable = true;
     keys = [ "id_ed25519" ];
   };
+
+  programs.ripgrep.enable = true;
 
   programs.starship = {
     enable = true;

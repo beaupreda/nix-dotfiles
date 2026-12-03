@@ -37,4 +37,6 @@
       push.autoSetupRemote = true;
     };
   };
+
+  programs.lazygit.enable = true;
 }

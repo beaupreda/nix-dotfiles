@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   tmux-session-handler = pkgs.writeShellApplication {
     name = "tmux-session-handler";
@@ -19,7 +24,7 @@ in
     enable = true;
     escapeTime = 0;
     baseIndex = 1;
-    shell = "${pkgs.fish}/bin/fish";
+    shell = lib.getExe config.programs.fish.package;
     terminal = "tmux-256color";
     focusEvents = true;
     prefix = "C-a";
@@ -46,7 +51,7 @@ in
       setw -g window-status-style "fg=color3"
 
       bind-key f run-shell "tmux new-window ${lib.getExe tmux-session-handler}"
-      bind-key h run-shell "tmux switch-client -t default"
+      bind-key h switch-client -t default
       bind-key ^ last-window
     '';
   };

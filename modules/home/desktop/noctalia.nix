@@ -63,7 +63,7 @@ in
       };
 
       shell = {
-        avatar_path = "${../../../resources/images/me.jpg}";
+        avatar_path = "${osConfig.host.avatar}";
         launcher = {
           categories = false;
           layout = "simple";
@@ -72,10 +72,10 @@ in
       };
 
       theme = {
-        mode = "dark";
+        mode = config.stylix.polarity;
         source = "custom";
         custom_palette = "stylix";
-        shell_mode = "dark";
+        shell_mode = config.stylix.polarity;
         wallpaper_scheme = "m3-content";
       };
 

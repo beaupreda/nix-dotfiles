@@ -6,9 +6,12 @@
     cockatrice
     discord
     euphonica
-    lazygit
-    fd
-    ripgrep
+    file-roller
+    gnome-calculator
+    loupe
+    papers
+    simple-scan
+    snapshot
     wl-clipboard
   ];
 }
