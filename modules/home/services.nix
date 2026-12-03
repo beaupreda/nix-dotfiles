@@ -1,12 +1,11 @@
 { config, ... }:
+let
+  mpdDataDir = config.services.mpd.dataDir;
+in
 {
   services.mpd = {
     enable = true;
-    musicDirectory = "${config.home.homeDirectory}/Music";
-    network = {
-      listenAddress = "127.0.0.1";
-      port = 6600;
-    };
+    musicDirectory = config.xdg.userDirs.music;
     extraConfig = ''
       audio_output {
         type "pipewire"
@@ -15,10 +14,10 @@
       audio_output {
         type "fifo"
         name "Visualizer"
-        path "${config.xdg.dataHome}/mpd/mpd.fifo"
+        path "${mpdDataDir}/mpd.fifo"
         format "44100:16:2"
       }
-      sticker_file "${config.xdg.dataHome}/mpd/sticker.sql"
+      sticker_file "${mpdDataDir}/sticker.sql"
       auto_update "yes"
     '';
   };
@@ -28,7 +27,7 @@
     automount = false;
     notify = true;
     tray = "never";
-    settings = {
+    settings.notifications = {
       device_added = 8;
       device_removed = 8;
       device_mounted = 8;

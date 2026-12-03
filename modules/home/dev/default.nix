@@ -35,7 +35,6 @@
       init.defaultBranch = "main";
       pull.rebase = false;
       push.autoSetupRemote = true;
-      core.editor = "nvim";
     };
   };
 }

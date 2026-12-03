@@ -12,7 +12,7 @@
 
   boot.initrd.luks.devices."luks-fe2e0ad7-2a62-4060-af91-21f51cd3fbc3".device =
     "/dev/disk/by-uuid/fe2e0ad7-2a62-4060-af91-21f51cd3fbc3";
-  networking.hostName = "kurald-emurlahn"; # Define your hostname.
+
   host.hasBattery = true;
 
   # Copy the NixOS configuration file and link it from the resulting system

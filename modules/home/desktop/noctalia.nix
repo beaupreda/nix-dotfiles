@@ -1,11 +1,12 @@
 {
+  config,
   inputs,
   lib,
-  osConfig ? { },
+  osConfig,
   ...
 }:
 let
-  hasBattery = (osConfig.host or { }).hasBattery or false;
+  inherit (osConfig.host) hasBattery;
 in
 {
   imports = [
@@ -80,7 +81,7 @@ in
 
       wallpaper = {
         directory = "${../../../resources/wallpapers}";
-        last.path = "${../../../resources/wallpapers/awakening.png}";
+        last.path = "${config.stylix.image}";
       };
 
       widget = {

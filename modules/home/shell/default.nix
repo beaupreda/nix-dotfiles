@@ -29,7 +29,6 @@
 
   programs.eza = {
     enable = true;
-    enableFishIntegration = true;
     icons = "auto";
     git = true;
     extraOptions = [
@@ -51,7 +50,6 @@
 
   programs.fzf = {
     enable = true;
-    enableFishIntegration = true;
     fileWidget.options = [
       "--preview 'bat --color=always --style=numbers --line-range=:300 {}'"
     ];
@@ -63,12 +61,10 @@
   programs.keychain = {
     enable = true;
     keys = [ "id_ed25519" ];
-    enableFishIntegration = true;
   };
 
   programs.starship = {
     enable = true;
-    enableFishIntegration = true;
     settings = {
       format = "$directory$git_branch$git_status$nix_shell$env_var$fill$time$line_break$character";
       fill.symbol = " ";
@@ -98,6 +94,5 @@
 
   programs.zoxide = {
     enable = true;
-    enableFishIntegration = true;
   };
 }

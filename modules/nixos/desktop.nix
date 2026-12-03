@@ -10,7 +10,7 @@
     inputs.umbriel.nixosModules.default
   ];
 
-  programs.steam.enable = true;
+  programs.steam.enable = config.host.gaming;
   programs.thunar = {
     enable = true;
     plugins = with pkgs; [

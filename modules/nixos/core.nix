@@ -9,7 +9,7 @@
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us,ca";
-    variant = "";
+    options = "grp:alt_shift_toggle";
   };
   console.useXkbConfig = true;
 
@@ -18,6 +18,7 @@
 
   programs.fish.enable = true;
 
+  nix.channel.enable = false;
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"

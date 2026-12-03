@@ -1,4 +1,10 @@
 { pkgs, ... }:
+let
+  font = {
+    package = pkgs.nerd-fonts.jetbrains-mono;
+    name = "JetBrainsMono Nerd Font";
+  };
+in
 {
   stylix.enable = true;
   stylix.polarity = "dark";
@@ -9,18 +15,9 @@
     size = 24;
   };
   stylix.fonts = {
-    serif = {
-      package = pkgs.nerd-fonts.jetbrains-mono;
-      name = "JetBrainsMono Nerd Font";
-    };
-    sansSerif = {
-      package = pkgs.nerd-fonts.jetbrains-mono;
-      name = "JetBrainsMono Nerd Font";
-    };
-    monospace = {
-      package = pkgs.nerd-fonts.jetbrains-mono;
-      name = "JetBrainsMono Nerd Font";
-    };
+    serif = font;
+    sansSerif = font;
+    monospace = font;
   };
   stylix.icons = {
     enable = true;

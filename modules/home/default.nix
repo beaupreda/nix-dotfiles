@@ -1,4 +1,4 @@
-{ ... }:
+{ osConfig, ... }:
 {
   imports = [
     ./desktop
@@ -8,11 +8,7 @@
     ./services.nix
   ];
 
-  home.username = "beaupreda";
-  home.homeDirectory = "/home/beaupreda";
+  xdg.userDirs.enable = true;
 
-  programs.home-manager.enable = true;
-
-  home.backupFileExtension = "backup";
-  home.stateVersion = "26.05";
+  home.stateVersion = osConfig.system.stateVersion;
 }
