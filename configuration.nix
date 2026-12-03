@@ -8,7 +8,9 @@
   inputs,
   ...
 }:
-
+let
+  avatar = ./images/me.jpg;
+in
 {
   imports = [
     # Include the results of the hardware scan.
@@ -131,6 +133,12 @@
   services.gvfs.enable = true;
   services.udisks2.enable = true;
   services.tumbler.enable = true;
+  services.accounts-daemon.enable = true;
+  systemd.tmpfiles.rules = [
+    "d /var/lib/AccountsService 0775 root root -"
+    "d /var/lib/AccountsService/users 0700 root root -"
+    "f+ /var/lib/AccountsService/users/beaupreda 0600 root root - [User]\\nIcon=${avatar}\\n"
+  ];
 
   services.displayManager.noctalia-greeter = {
     enable = true;
