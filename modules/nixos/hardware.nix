@@ -6,7 +6,6 @@
   };
   hardware.graphics = {
     enable = true;
-    enable32Bit = true;
   };
   hardware.sane.enable = true;
 
@@ -15,7 +14,6 @@
 
   environment.systemPackages = [ pkgs.gphoto2fs ];
 
-  # List services that you want to enable:
   services.printing.enable = true;
   services.avahi = {
     enable = true;
@@ -25,8 +23,8 @@
   services.pipewire = {
     enable = true;
     alsa.enable = true;
-    alsa.support32Bit = true;
     pulse.enable = true;
   };
   services.ipp-usb.enable = true;
+  services.fwupd.enable = true;
 }

@@ -14,7 +14,7 @@
     );
   };
   options.boot.initrd.luks.devices = lib.mkOption {
-    type = lib.types.attrsOf (lib.types.submodule { allowDiscards = lib.mkDefault true; });
+    type = lib.types.attrsOf (lib.types.submodule { config.allowDiscards = lib.mkDefault true; });
   };
 
   config = {

@@ -10,7 +10,6 @@
     inputs.umbriel.nixosModules.default
   ];
 
-  programs.steam.enable = config.host.gaming;
   programs.thunar = {
     enable = true;
     plugins = with pkgs; [
@@ -20,17 +19,7 @@
   };
   programs.umbriel.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    file-roller
-    gnome-calculator
-    loupe
-    papers
-    simple-scan
-    snapshot
-  ];
-
   services.power-profiles-daemon.enable = true;
-  services.upower.enable = config.host.hasBattery;
   services.gvfs.enable = true;
   services.udisks2.enable = true;
   services.tumbler.enable = true;
