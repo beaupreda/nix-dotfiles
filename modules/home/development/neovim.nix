@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  osConfig,
+  pkgs,
+  ...
+}:
 {
   programs.neovim = {
     enable = true;
@@ -19,5 +24,5 @@
     ];
   };
   xdg.configFile."nvim".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-dotfiles/nvim";
+    config.lib.file.mkOutOfStoreSymlink "${osConfig.host.flakePath}/nvim";
 }

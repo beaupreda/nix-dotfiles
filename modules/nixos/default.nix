@@ -9,6 +9,7 @@
     ./gaming.nix
     ./hardware.nix
     ./home-manager.nix
+    ./host.nix
     ./networking.nix
     ./stylix.nix
     ./users.nix

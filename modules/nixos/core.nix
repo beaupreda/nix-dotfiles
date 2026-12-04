@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  username,
   ...
 }:
 {
@@ -29,7 +28,7 @@
 
   programs.nh = {
     enable = true;
-    flake = "${config.users.users.${username}.home}/nix-dotfiles";
+    flake = config.host.flakePath;
     clean = {
       enable = true;
       dates = "weekly";

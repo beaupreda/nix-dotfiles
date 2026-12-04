@@ -1,16 +1,9 @@
 {
   config,
-  lib,
   username,
   ...
 }:
 {
-  options.host.avatar = lib.mkOption {
-    type = lib.types.path;
-    default = ../../resources/images/me.jpg;
-    description = "User avatar.";
-  };
-
   config = {
     users.users.${username} = {
       isNormalUser = true;
