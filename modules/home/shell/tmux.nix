@@ -21,6 +21,8 @@ in
 {
   home.packages = [ tmux-session-handler ];
 
+  stylix.targets.tmux.enable = false;
+
   programs.tmux = {
     enable = true;
     escapeTime = 0;
