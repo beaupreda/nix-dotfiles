@@ -29,5 +29,5 @@ in
     dark = "Papirus-Dark";
     light = "Papirus-Light";
   };
-  stylix.image = ../../resources/wallpapers/awakening.png;
+  stylix.image = inputs.self + "/resources/wallpapers/awakening.png";
 }
