@@ -69,6 +69,7 @@ in
           layout = "simple";
           show_app_origin_indicator = false;
         };
+        polkit_agent = true;
       };
 
       theme = {
