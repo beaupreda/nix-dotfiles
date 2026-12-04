@@ -3,9 +3,9 @@
   imports = [
     ./desktop
     ./development
+    ./packages
+    ./services
     ./shell
-    ./packages.nix
-    ./services.nix
   ];
 
   xdg.userDirs.enable = true;
