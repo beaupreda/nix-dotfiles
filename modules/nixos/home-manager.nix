@@ -1,4 +1,4 @@
-{ inputs, username, ... }:
+{ config, inputs, ... }:
 {
   imports = [
     inputs.home-manager.nixosModules.home-manager
@@ -10,6 +10,6 @@
     backupFileExtension = "backup";
     overwriteBackup = true;
     extraSpecialArgs = { inherit inputs; };
-    users.${username}.imports = [ ../home ];
+    users.${config.host.username}.imports = [ ../home ];
   };
 }

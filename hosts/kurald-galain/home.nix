@@ -1,4 +1,3 @@
-{ ... }:
 {
   # Host-specific Home Manager configuration for kurald-galain
   # (e.g., monitor outputs for programs.umbriel.settings.output

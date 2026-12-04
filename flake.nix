@@ -7,6 +7,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     noctalia = {
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -26,9 +30,10 @@
   };
 
   outputs =
-    inputs@{ nixpkgs, ... }:
+    inputs@{ self, nixpkgs, ... }:
     let
-      username = "beaupreda";
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
 
       hosts = [
         "kurald-emurlahn"
@@ -37,22 +42,25 @@
       mkHost =
         hostName:
         nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs username; };
+          specialArgs = { inherit inputs; };
           modules = [
             ./hosts/${hostName}
             ./modules/nixos
-            {
-              networking.hostName = hostName;
-              home-manager.users.${username}.imports = [
-                ./hosts/${hostName}/home.nix
-              ];
-            }
+            (
+              { config, ... }:
+              {
+                networking.hostName = hostName;
+                home-manager.users.${config.host.username}.imports = [
+                  ./hosts/${hostName}/home.nix
+                ];
+              }
+            )
           ];
         };
     in
     {
       nixosConfigurations = nixpkgs.lib.genAttrs hosts mkHost;
 
-      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+      formatter.${system} = pkgs.nixfmt-tree;
     };
 }

@@ -1,8 +1,7 @@
-{
-  config,
-  username,
-  ...
-}:
+{ config, ... }:
+let
+  inherit (config.host) username;
+in
 {
   config = {
     users.users.${username} = {
