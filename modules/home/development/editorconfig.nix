@@ -1,0 +1,20 @@
+{ ... }:
+{
+  editorconfig.enable = true;
+  editorconfig.settings = {
+    "*" = {
+      charset = "utf-8";
+      end_of_line = "lf";
+      indent_style = "space";
+      indent_size = 2;
+      trim_trailing_whitespace = true;
+      insert_final_newline = true;
+    };
+    "*.py" = {
+      indent_size = 4;
+    };
+    "*.md" = {
+      trim_trailing_whitespace = false;
+    };
+  };
+}

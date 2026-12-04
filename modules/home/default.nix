@@ -2,7 +2,7 @@
 {
   imports = [
     ./desktop
-    ./dev
+    ./development
     ./shell
     ./packages.nix
     ./services.nix
