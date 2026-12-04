@@ -81,7 +81,7 @@ in
       };
 
       wallpaper = {
-        directory = "${../../../resources/wallpapers}";
+        directory = "${inputs.self + "/resources/wallpapers"}";
         last.path = "${config.stylix.image}";
       };
 
@@ -102,7 +102,7 @@ in
         launcher = {
           capsule_padding = 0;
           capsule_radius = "auto";
-          custom_image = "${../../../resources/images/nixos.svg}";
+          custom_image = "${inputs.self + "/resources/images/nixos.svg"}";
           custom_image_colorize = true;
           font_scale = 1.4;
           glyph = "noctalia";

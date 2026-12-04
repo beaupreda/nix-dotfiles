@@ -1,4 +1,3 @@
-{ ... }:
 {
   imports = [
     ./mime.nix
@@ -6,5 +5,4 @@
     ./noctalia.nix
     ./umbriel.nix
   ];
-
 }
