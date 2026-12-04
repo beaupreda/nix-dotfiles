@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -14,7 +15,7 @@ let
       gnused
       tmux
     ];
-    text = builtins.readFile ../../../scripts/tmux-session-handler.sh;
+    text = builtins.readFile (inputs.self + "/scripts/tmux-session-handler.sh");
   };
 in
 {
@@ -34,9 +35,9 @@ in
       set -g renumber-windows on
       set -as terminal-features ",*:RGB"
 
-      bind r source-file ~/.config/tmux/tmux.conf
+      bind r source-file ${config.xdg.configHome}/tmux/tmux.conf
       bind-key -T copy-mode-vi v send-keys -X begin-selection
-      bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'wl-copy'
+      bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel '${lib.getExe' pkgs.wl-clipboard "wl-copy"}'
 
       set -g status-position top
       set -g status-justify absolute-centre
