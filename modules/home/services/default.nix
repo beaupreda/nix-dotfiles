@@ -1,4 +1,3 @@
-{ ... }:
 {
   imports = [
     ./mpd.nix

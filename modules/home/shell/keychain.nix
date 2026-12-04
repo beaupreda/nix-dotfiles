@@ -1,4 +1,3 @@
-{ ... }:
 {
   programs.keychain = {
     enable = true;

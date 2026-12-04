@@ -1,4 +1,3 @@
-{ ... }:
 {
   programs.fastfetch.enable = true;
   programs.fd.enable = true;
