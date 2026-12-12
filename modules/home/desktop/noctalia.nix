@@ -38,7 +38,6 @@ in
           "group:g1"
         ];
         thickness = 48;
-        opacity = 1.0;
         capsule_padding = 10.0;
         scale = 1.05;
 
