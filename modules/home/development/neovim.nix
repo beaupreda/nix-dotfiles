@@ -19,6 +19,7 @@
       pkgs.nixfmt
       pkgs.ruff
       pkgs.stylua
+      pkgs.tinymist
       pkgs.tree-sitter
       pkgs.ty
     ];
