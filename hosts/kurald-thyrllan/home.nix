@@ -1,5 +1,17 @@
+{ config, ... }:
 {
-  # Host-specific Home Manager configuration for kurald-thyrllan
-  # (e.g., monitor outputs for programs.umbriel.settings.output
-  # or per-monitor wallpaper in programs.noctalia.settings.wallpaper.monitors).
+  programs.umbriel.settings = {
+    output."eDP-1" = {
+      mode = "1920x1080@60";
+      position = [
+        2560
+        0
+      ];
+      workspaces = 5;
+    };
+  };
+
+  programs.noctalia.settings = {
+    wallpaper.monitors.eDP-1.path = "${config.stylix.image}";
+  };
 }

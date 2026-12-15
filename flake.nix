@@ -33,6 +33,7 @@
 
       hosts = [
         "kurald-emurlahn"
+        "kurald-thyrllan"
       ];
 
       mkHost =
