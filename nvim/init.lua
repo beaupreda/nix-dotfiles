@@ -51,6 +51,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
 
 vim.pack.add({
   { src = 'https://github.com/lewis6991/gitsigns.nvim' },
+  { src = 'https://github.com/MeanderingProgrammer/render-markdown.nvim' },
   { src = 'https://github.com/neovim/nvim-lspconfig' },
   { src = 'https://github.com/nvim-lua/plenary.nvim' },
   { src = 'https://github.com/nvim-mini/mini.statusline', version = 'main' },
@@ -132,20 +133,7 @@ require('telescope').setup({
 })
 
 -- Git.
-require('gitsigns').setup({
-  on_attach = function(buf)
-    local gitsigns = require('gitsigns')
-    vim.keymap.set('n', ']h', function()
-      gitsigns.nav_hunk('next')
-    end, { buffer = buf, desc = 'Next hunk.' })
-    vim.keymap.set('n', '[h', function()
-      gitsigns.nav_hunk('prev')
-    end, { buffer = buf, desc = 'Previous hunk.' })
-    vim.keymap.set('n', '<leader>hp', gitsigns.preview_hunk, { buffer = buf, desc = 'Preview hunk.' })
-    vim.keymap.set('n', '<leader>hr', gitsigns.reset_hunk, { buffer = buf, desc = 'Reset hunk.' })
-    vim.keymap.set('n', '<leader>hs', gitsigns.stage_hunk, { buffer = buf, desc = 'Stage hunk.' })
-  end,
-})
+require('gitsigns').setup()
 require('diffview').setup()
 
 -- Completions.
