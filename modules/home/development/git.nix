@@ -3,7 +3,7 @@
     enable = true;
     settings = {
       user.name = "beaupreda";
-      user.email = "beaupreda@proton.me";
+      user.email = "coding@beaupreda.ca";
       init.defaultBranch = "main";
       pull.rebase = false;
       push.autoSetupRemote = true;
