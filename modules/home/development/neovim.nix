@@ -18,6 +18,7 @@
       pkgs.nil
       pkgs.nixfmt
       pkgs.ruff
+      pkgs.rust-analyzer
       pkgs.stylua
       pkgs.tinymist
       pkgs.tree-sitter

@@ -178,7 +178,7 @@ vim.lsp.config('ruff', {
     client.server_capabilities.hoverProvider = false
   end,
 })
-vim.lsp.enable({ 'clangd', 'lua_ls', 'nil_ls', 'ruff', 'tinymist', 'ty' })
+vim.lsp.enable({ 'clangd', 'lua_ls', 'nil_ls', 'ruff', 'rust_analyzer', 'tinymist', 'ty' })
 
 -- Keymaps.
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
