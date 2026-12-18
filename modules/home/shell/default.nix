@@ -2,6 +2,7 @@
   imports = [
     ./bat.nix
     ./eza.nix
+    ./fastfetch.nix
     ./fish.nix
     ./fzf.nix
     ./ghostty.nix
